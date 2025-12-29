@@ -24,7 +24,7 @@ class SignUpDataSourceImpl implements SignUpDataSource {
   ) async {
     try {
       final response = await dio.post(
-        'http://192.168.1.12:3000/api/auth/register', // 🔗 your API endpoint
+        'http://192.168.1.62:3000/api/auth/register', // 🔗 your API endpoint
         data: {
           "full_name": fullname,
           'email': email,

@@ -22,7 +22,7 @@ class ProfileDataSourceImpl implements ProfileDataSource {
       print("TOKEN VALUE  : $token");
 
       final response = await dio.get(
-        'http://192.168.1.12:3000/api/profile/me',
+        'http://192.168.1.4:3000/api/profile/me',
         options: Options(
           headers: {
             'Authorization': 'Bearer $token', // ✅ CORRECT
@@ -30,7 +30,16 @@ class ProfileDataSourceImpl implements ProfileDataSource {
         ),
       );
 
-      return ProfileModel.fromJson(response.data['data']);
+      // Ensure nullable fields are normalized before mapping to model
+      final Map<String, dynamic> responseData = Map<String, dynamic>.from(response.data);
+      if (responseData.containsKey('data') && responseData['data'] is Map) {
+        final Map<String, dynamic> data = Map<String, dynamic>.from(responseData['data']);
+        data['date_of_birth'] = data['date_of_birth'] ?? '';
+        data['profile_pic'] = data['profile_pic'] ?? '';
+        responseData['data'] = data;
+      }
+
+      return ProfileModel.fromJson(responseData);
     } on DioException catch (e) {
       throw Exception(e.response?.data ?? e.message);
     }
@@ -50,7 +59,7 @@ class ProfileDataSourceImpl implements ProfileDataSource {
       });
 
       final response = await dio.post(
-        'http://192.168.1.12:3000/api/profile/add',
+        'http://192.168.1.4:3000/api/profile/add',
         data: formData,
         options: Options(
           headers: {
@@ -59,7 +68,15 @@ class ProfileDataSourceImpl implements ProfileDataSource {
         ),
       );
 
-      return ProfileModel.fromJson(response.data['data']);
+      final Map<String, dynamic> responseData = Map<String, dynamic>.from(response.data);
+      if (responseData.containsKey('data') && responseData['data'] is Map) {
+        final Map<String, dynamic> data = Map<String, dynamic>.from(responseData['data']);
+        data['date_of_birth'] = data['date_of_birth'] ?? '';
+        data['profile_pic'] = data['profile_pic'] ?? '';
+        responseData['data'] = data;
+      }
+
+      return ProfileModel.fromJson(responseData);
     } on DioException catch (e) {
       throw Exception(e.response?.data ?? e.message);
     }
@@ -79,7 +96,7 @@ class ProfileDataSourceImpl implements ProfileDataSource {
       });
 
       final response = await dio.put(
-        'http://192.168.1.12:3000/api/profile/update/$id',
+        'http://192.168.1.4:3000/api/profile/update/$id',
         data: formData,
         options: Options(
           headers: {
@@ -88,7 +105,15 @@ class ProfileDataSourceImpl implements ProfileDataSource {
         ),
       );
 
-      return ProfileModel.fromJson(response.data['data']);
+      final Map<String, dynamic> responseData = Map<String, dynamic>.from(response.data);
+      if (responseData.containsKey('data') && responseData['data'] is Map) {
+        final Map<String, dynamic> data = Map<String, dynamic>.from(responseData['data']);
+        data['date_of_birth'] = data['date_of_birth'] ?? '';
+        data['profile_pic'] = data['profile_pic'] ?? '';
+        responseData['data'] = data;
+      }
+
+      return ProfileModel.fromJson(responseData);
     } on DioException catch (e) {
       throw Exception(e.response?.data ?? e.message);
     }

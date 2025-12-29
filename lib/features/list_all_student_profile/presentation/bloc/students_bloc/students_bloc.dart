@@ -8,7 +8,7 @@ class StudentsBloc extends Bloc<StudentsEvent, StudentsState> {
   final StudentsRepository repository;
 
   StudentsBloc({required this.repository})
-    : super(const StudentsState.initial()) {
+      : super(const StudentsState.initial()) {
     on<StudentsEvent>(_onEvent);
   }
 
@@ -17,46 +17,47 @@ class StudentsBloc extends Bloc<StudentsEvent, StudentsState> {
     Emitter<StudentsState> emit,
   ) async {
     await event.map(
-      deleteStudent: (e) async {
-        emit(const StudentsState.loading());
-        final result = await repository.deleteStudent(e.id, e.token);
-        result.fold(
-          (failure) => emit(
-            StudentsState.error(
-              failure: UnknownFailure("Unable to fetch students"),
-            ),
-          ),
-          (students) => emit(const StudentsState.loaded()),
-        );
-      },
-      getStudentById: (e) async {
-        emit(const StudentsState.loading());
-        final result = await repository.getStudentById(e.id, e.token);
-        result.fold(
-          (failure) => emit(
-            StudentsState.error(
-              failure: UnknownFailure("Unable to fetch students"),
-            ),
-          ),
-          (students) => emit(const StudentsState.loaded()),
-        );
-      },
-
       // --------------------------
       // Get All Students
       // --------------------------
       getStudents: (e) async {
-        emit(const StudentsState.loading());
+       // emit(StudentsState.loading());
 
-        final result = await repository.getStudents(e.token);
+        final result = await repository.getStudents(
+          e.token,
+          query: e.query,
+        );
 
         result.fold(
-          (failure) => emit(
+          (error) => emit(
             StudentsState.error(
-              failure: UnknownFailure("Unable to fetch students"),
+              failure: UnknownFailure(error),
             ),
           ),
-          (students) => emit(const StudentsState.loaded()),
+          (students) => emit(
+            StudentsState.loaded(students: students),
+          ),
+        );
+      },
+
+      // --------------------------
+      // Get Student By ID
+      // --------------------------
+      getStudentById: (e) async {
+       // emit(const StudentsState.loading());
+
+        final result =
+            await repository.getStudentById(e.id, e.token);
+
+        result.fold(
+          (error) => emit(
+            StudentsState.error(
+              failure: UnknownFailure(error),
+            ),
+          ),
+          (student) => emit(
+            StudentsState.loaded(students: [student]),
+          ),
         );
       },
 
@@ -64,7 +65,7 @@ class StudentsBloc extends Bloc<StudentsEvent, StudentsState> {
       // Add Student
       // --------------------------
       addStudent: (e) async {
-        emit(const StudentsState.loading());
+        //emit(const StudentsState.loading());
 
         final result = await repository.addStudent(
           e.data,
@@ -73,12 +74,26 @@ class StudentsBloc extends Bloc<StudentsEvent, StudentsState> {
         );
 
         result.fold(
-          (failure) => emit(
+          (error) => emit(
             StudentsState.error(
-              failure: UnknownFailure("Unable to add student"),
+              failure: UnknownFailure(error),
             ),
           ),
-          (_) => emit(const StudentsState.loaded()),
+          (_) async {
+            final refreshed =
+                await repository.getStudents(e.token);
+
+            refreshed.fold(
+              (error) => emit(
+                StudentsState.error(
+                  failure: UnknownFailure(error),
+                ),
+              ),
+              (students) => emit(
+                StudentsState.loaded(students: students),
+              ),
+            );
+          },
         );
       },
 
@@ -86,7 +101,7 @@ class StudentsBloc extends Bloc<StudentsEvent, StudentsState> {
       // Update Student
       // --------------------------
       updateStudent: (e) async {
-        emit(const StudentsState.loading());
+      //  emit(const StudentsState.loading());
 
         final result = await repository.updateStudent(
           e.id,
@@ -96,12 +111,59 @@ class StudentsBloc extends Bloc<StudentsEvent, StudentsState> {
         );
 
         result.fold(
-          (failure) => emit(
+          (error) => emit(
             StudentsState.error(
-              failure: UnknownFailure("Unable to update student"),
+              failure: UnknownFailure(error),
             ),
           ),
-          (_) => emit(const StudentsState.loaded()),
+          (_) async {
+            final refreshed =
+                await repository.getStudents(e.token);
+
+            refreshed.fold(
+              (error) => emit(
+                StudentsState.error(
+                  failure: UnknownFailure(error),
+                ),
+              ),
+              (students) => emit(
+                StudentsState.loaded(students: students),
+              ),
+            );
+          },
+        );
+      },
+
+      // --------------------------
+      // Delete Student
+      // --------------------------
+      deleteStudent: (e) async {
+      //  emit(const StudentsState.loading());
+
+        final result =
+            await repository.deleteStudent(e.id, e.token);
+
+        result.fold(
+          (error) => emit(
+            StudentsState.error(
+              failure: UnknownFailure(error),
+            ),
+          ),
+          (_) async {
+            final refreshed =
+                await repository.getStudents(e.token);
+
+            refreshed.fold(
+              (error) => emit(
+                StudentsState.error(
+                  failure: UnknownFailure(error),
+                ),
+              ),
+              (students) => emit(
+                StudentsState.loaded(students: students),
+              ),
+            );
+          },
         );
       },
     );

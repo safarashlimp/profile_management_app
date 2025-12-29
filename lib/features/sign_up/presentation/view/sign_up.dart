@@ -8,6 +8,7 @@ import 'package:profile_management_app/features/sign_up/presentation/bloc/sign_u
 import 'package:profile_management_app/features/sign_up/presentation/bloc/sign_up_event/sign_up_event.dart';
 import 'package:profile_management_app/features/sign_up/presentation/bloc/sign_up_state/sign_up_state.dart';
 import 'package:profile_management_app/features/sign_up/presentation/view/dash_board.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 // class SignupPage extends StatefulWidget {
 //   const SignupPage({super.key});
@@ -177,15 +178,18 @@ class _SignupPageState extends State<SignupPage> with UiMixin {
                         const Center(child: CircularProgressIndicator()),
                   );
                 },
-                loaded: (_) {
+                loaded: (_) async {
                   Navigator.pop(context); // Close loading dialog
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(content: Text("Signup Successful")),
                   );
-          
+
+                  final prefs = await SharedPreferences.getInstance();
+                  final token = prefs.getString('auth_token') ?? '';
+
                   Navigator.pushReplacement(
                     context,
-                    MaterialPageRoute(builder: (_) => DashboardPage()),
+                    MaterialPageRoute(builder: (_) => DashboardPage(token: token)),
                   );
                 },
                 error: (e) {

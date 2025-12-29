@@ -31,7 +31,7 @@ class DataEntity with _$DataEntity {
   }) = _DataEntity;
   factory DataEntity.fromModel(Data model) => DataEntity(
     id: model.id,
-    fullName: model.email,
+    fullName: model.fullName,
     email: model.email,
     dateOfBirth: model.dateOfBirth,
     password: model.password,

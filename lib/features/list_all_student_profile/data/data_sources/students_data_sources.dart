@@ -21,13 +21,12 @@ abstract class StudentsDataSource {
 
 class StudentsDataSourceImpl implements StudentsDataSource {
   final Dio dio;
-  final String baseUrl = "http://localhost:3000/api/students";
+  final String baseUrl = "http://192.168.1.4:3000/api/students";
 
   StudentsDataSourceImpl({required this.dio});
 
-  // -----------------------------
   //  GET ALL + SEARCH COMBINED
-  // -----------------------------
+
   @override
   Future<List<StudentsModel>> getStudents(
     String token, {
@@ -66,9 +65,9 @@ class StudentsDataSourceImpl implements StudentsDataSource {
     }
   }
 
-  // -----------------------------
+
   //  ADD STUDENT
-  // -----------------------------
+
   @override
   Future<StudentsModel> addStudent(
     Map<String, dynamic> data,
@@ -104,9 +103,9 @@ class StudentsDataSourceImpl implements StudentsDataSource {
     }
   }
 
-  // -----------------------------
+
   //  UPDATE STUDENT
-  // -----------------------------
+
   @override
   Future<StudentsModel> updateStudent(
     int id,
@@ -143,9 +142,8 @@ class StudentsDataSourceImpl implements StudentsDataSource {
     }
   }
 
-  // -----------------------------
   //  DELETE STUDENT
-  // -----------------------------
+
   @override
   Future<bool> deleteStudent(int id, String token) async {
     try {

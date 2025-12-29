@@ -1,17 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:profile_management_app/core/models/user_profile_model.dart';
+
 import 'package:profile_management_app/core/widget/costum_bottom_bar.dart';
 import 'package:profile_management_app/features/home/presentation/home.dart';
 import 'package:profile_management_app/features/list_all_student_profile/presentation/view/student_profile_list.dart';
-import 'package:profile_management_app/features/my_profile/domain/entities/profile_entity.dart';
+
 import 'package:profile_management_app/features/my_profile/presentation/view/my_profile.dart';
 
-
-// ignore: must_be_immutable
 class DashboardPage extends StatefulWidget {
+  final String token;
 
-  
- const DashboardPage({super.key,});
+  const DashboardPage({super.key, required this.token});
 
   @override
   State<DashboardPage> createState() => _DashboardPageState();
@@ -28,8 +26,8 @@ class _DashboardPageState extends State<DashboardPage> {
     super.initState();
     _pages = [
       HomePage(),
-      StudentProfileList(),
-      MyProfile(token: '', ),
+      StudentProfileList(token: widget.token),
+      MyProfile(token: widget.token),
     ];
   }
 

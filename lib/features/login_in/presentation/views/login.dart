@@ -7,6 +7,7 @@ import 'package:profile_management_app/features/login_in/presentation/bloc/login
 import 'package:profile_management_app/features/login_in/presentation/bloc/login_event.dart';
 import 'package:profile_management_app/features/login_in/presentation/bloc/login_state.dart';
 import 'package:profile_management_app/features/sign_up/presentation/view/dash_board.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:profile_management_app/features/sign_up/presentation/view/sign_up.dart';
 
 class LoginPage extends StatefulWidget {
@@ -125,14 +126,25 @@ class LoginPageState extends State<LoginPage> with UiMixin {
                   context,
                 ).showSnackBar(const SnackBar(content: Text("Logging in...")));
               },
-              loaded: () {
+              loaded: () async {
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(content: Text("Login Successful!")),
                 );
 
+                final prefs = await SharedPreferences.getInstance();
+                final token = prefs.getString('auth_token') ?? '';
+                print("LOGIN SUCCESS TOKEN => ${token.length}");
+  if (token.isEmpty) {
+    // ignore: use_build_context_synchronously
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text("Token not found")),
+    );
+    return;
+  }
                 Navigator.pushReplacement(
+                  // ignore: use_build_context_synchronously
                   context,
-                  MaterialPageRoute(builder: (_) => DashboardPage()),
+                  MaterialPageRoute(builder: (_) => DashboardPage(token: token)),
                 );
               },
               error: (failure) {

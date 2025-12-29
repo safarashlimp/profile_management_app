@@ -20,23 +20,23 @@ mixin _$StudentsState {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
-    required TResult Function() loading,
+    required TResult Function(List<StudentsEntity> students) loading,
     required TResult Function(Failure failure) error,
-    required TResult Function() loaded,
+    required TResult Function(List<StudentsEntity> students) loaded,
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
-    TResult? Function()? loading,
+    TResult? Function(List<StudentsEntity> students)? loading,
     TResult? Function(Failure failure)? error,
-    TResult? Function()? loaded,
+    TResult? Function(List<StudentsEntity> students)? loaded,
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
-    TResult Function()? loading,
+    TResult Function(List<StudentsEntity> students)? loading,
     TResult Function(Failure failure)? error,
-    TResult Function()? loaded,
+    TResult Function(List<StudentsEntity> students)? loaded,
     required TResult orElse(),
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -129,9 +129,9 @@ class _$InitialImpl implements Initial {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
-    required TResult Function() loading,
+    required TResult Function(List<StudentsEntity> students) loading,
     required TResult Function(Failure failure) error,
-    required TResult Function() loaded,
+    required TResult Function(List<StudentsEntity> students) loaded,
   }) {
     return initial();
   }
@@ -140,9 +140,9 @@ class _$InitialImpl implements Initial {
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
-    TResult? Function()? loading,
+    TResult? Function(List<StudentsEntity> students)? loading,
     TResult? Function(Failure failure)? error,
-    TResult? Function()? loaded,
+    TResult? Function(List<StudentsEntity> students)? loaded,
   }) {
     return initial?.call();
   }
@@ -151,9 +151,9 @@ class _$InitialImpl implements Initial {
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
-    TResult Function()? loading,
+    TResult Function(List<StudentsEntity> students)? loading,
     TResult Function(Failure failure)? error,
-    TResult Function()? loaded,
+    TResult Function(List<StudentsEntity> students)? loaded,
     required TResult orElse(),
   }) {
     if (initial != null) {
@@ -210,6 +210,8 @@ abstract class _$$loadingImplCopyWith<$Res> {
     _$loadingImpl value,
     $Res Function(_$loadingImpl) then,
   ) = __$$loadingImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({List<StudentsEntity> students});
 }
 
 /// @nodoc
@@ -223,60 +225,92 @@ class __$$loadingImplCopyWithImpl<$Res>
 
   /// Create a copy of StudentsState
   /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? students = null}) {
+    return _then(
+      _$loadingImpl(
+        null == students
+            ? _value._students
+            : students // ignore: cast_nullable_to_non_nullable
+                  as List<StudentsEntity>,
+      ),
+    );
+  }
 }
 
 /// @nodoc
 
 class _$loadingImpl implements loading {
-  const _$loadingImpl();
+  const _$loadingImpl(final List<StudentsEntity> students)
+    : _students = students;
+
+  final List<StudentsEntity> _students;
+  @override
+  List<StudentsEntity> get students {
+    if (_students is EqualUnmodifiableListView) return _students;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_students);
+  }
 
   @override
   String toString() {
-    return 'StudentsState.loading()';
+    return 'StudentsState.loading(students: $students)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$loadingImpl);
+        (other.runtimeType == runtimeType &&
+            other is _$loadingImpl &&
+            const DeepCollectionEquality().equals(other._students, _students));
   }
 
   @override
-  int get hashCode => runtimeType.hashCode;
+  int get hashCode =>
+      Object.hash(runtimeType, const DeepCollectionEquality().hash(_students));
+
+  /// Create a copy of StudentsState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$loadingImplCopyWith<_$loadingImpl> get copyWith =>
+      __$$loadingImplCopyWithImpl<_$loadingImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
-    required TResult Function() loading,
+    required TResult Function(List<StudentsEntity> students) loading,
     required TResult Function(Failure failure) error,
-    required TResult Function() loaded,
+    required TResult Function(List<StudentsEntity> students) loaded,
   }) {
-    return loading();
+    return loading(students);
   }
 
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
-    TResult? Function()? loading,
+    TResult? Function(List<StudentsEntity> students)? loading,
     TResult? Function(Failure failure)? error,
-    TResult? Function()? loaded,
+    TResult? Function(List<StudentsEntity> students)? loaded,
   }) {
-    return loading?.call();
+    return loading?.call(students);
   }
 
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
-    TResult Function()? loading,
+    TResult Function(List<StudentsEntity> students)? loading,
     TResult Function(Failure failure)? error,
-    TResult Function()? loaded,
+    TResult Function(List<StudentsEntity> students)? loaded,
     required TResult orElse(),
   }) {
     if (loading != null) {
-      return loading();
+      return loading(students);
     }
     return orElse();
   }
@@ -320,7 +354,15 @@ class _$loadingImpl implements loading {
 }
 
 abstract class loading implements StudentsState {
-  const factory loading() = _$loadingImpl;
+  const factory loading(final List<StudentsEntity> students) = _$loadingImpl;
+
+  List<StudentsEntity> get students;
+
+  /// Create a copy of StudentsState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$loadingImplCopyWith<_$loadingImpl> get copyWith =>
+      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
@@ -394,9 +436,9 @@ class _$ErrorImpl implements Error {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
-    required TResult Function() loading,
+    required TResult Function(List<StudentsEntity> students) loading,
     required TResult Function(Failure failure) error,
-    required TResult Function() loaded,
+    required TResult Function(List<StudentsEntity> students) loaded,
   }) {
     return error(failure);
   }
@@ -405,9 +447,9 @@ class _$ErrorImpl implements Error {
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
-    TResult? Function()? loading,
+    TResult? Function(List<StudentsEntity> students)? loading,
     TResult? Function(Failure failure)? error,
-    TResult? Function()? loaded,
+    TResult? Function(List<StudentsEntity> students)? loaded,
   }) {
     return error?.call(failure);
   }
@@ -416,9 +458,9 @@ class _$ErrorImpl implements Error {
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
-    TResult Function()? loading,
+    TResult Function(List<StudentsEntity> students)? loading,
     TResult Function(Failure failure)? error,
-    TResult Function()? loaded,
+    TResult Function(List<StudentsEntity> students)? loaded,
     required TResult orElse(),
   }) {
     if (error != null) {
@@ -483,6 +525,8 @@ abstract class _$$LoadedImplCopyWith<$Res> {
     _$LoadedImpl value,
     $Res Function(_$LoadedImpl) then,
   ) = __$$LoadedImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({List<StudentsEntity> students});
 }
 
 /// @nodoc
@@ -496,60 +540,92 @@ class __$$LoadedImplCopyWithImpl<$Res>
 
   /// Create a copy of StudentsState
   /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? students = null}) {
+    return _then(
+      _$LoadedImpl(
+        students: null == students
+            ? _value._students
+            : students // ignore: cast_nullable_to_non_nullable
+                  as List<StudentsEntity>,
+      ),
+    );
+  }
 }
 
 /// @nodoc
 
 class _$LoadedImpl implements Loaded {
-  const _$LoadedImpl();
+  const _$LoadedImpl({required final List<StudentsEntity> students})
+    : _students = students;
+
+  final List<StudentsEntity> _students;
+  @override
+  List<StudentsEntity> get students {
+    if (_students is EqualUnmodifiableListView) return _students;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_students);
+  }
 
   @override
   String toString() {
-    return 'StudentsState.loaded()';
+    return 'StudentsState.loaded(students: $students)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$LoadedImpl);
+        (other.runtimeType == runtimeType &&
+            other is _$LoadedImpl &&
+            const DeepCollectionEquality().equals(other._students, _students));
   }
 
   @override
-  int get hashCode => runtimeType.hashCode;
+  int get hashCode =>
+      Object.hash(runtimeType, const DeepCollectionEquality().hash(_students));
+
+  /// Create a copy of StudentsState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$LoadedImplCopyWith<_$LoadedImpl> get copyWith =>
+      __$$LoadedImplCopyWithImpl<_$LoadedImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
-    required TResult Function() loading,
+    required TResult Function(List<StudentsEntity> students) loading,
     required TResult Function(Failure failure) error,
-    required TResult Function() loaded,
+    required TResult Function(List<StudentsEntity> students) loaded,
   }) {
-    return loaded();
+    return loaded(students);
   }
 
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
-    TResult? Function()? loading,
+    TResult? Function(List<StudentsEntity> students)? loading,
     TResult? Function(Failure failure)? error,
-    TResult? Function()? loaded,
+    TResult? Function(List<StudentsEntity> students)? loaded,
   }) {
-    return loaded?.call();
+    return loaded?.call(students);
   }
 
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
-    TResult Function()? loading,
+    TResult Function(List<StudentsEntity> students)? loading,
     TResult Function(Failure failure)? error,
-    TResult Function()? loaded,
+    TResult Function(List<StudentsEntity> students)? loaded,
     required TResult orElse(),
   }) {
     if (loaded != null) {
-      return loaded();
+      return loaded(students);
     }
     return orElse();
   }
@@ -593,5 +669,14 @@ class _$LoadedImpl implements Loaded {
 }
 
 abstract class Loaded implements StudentsState {
-  const factory Loaded() = _$LoadedImpl;
+  const factory Loaded({required final List<StudentsEntity> students}) =
+      _$LoadedImpl;
+
+  List<StudentsEntity> get students;
+
+  /// Create a copy of StudentsState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$LoadedImplCopyWith<_$LoadedImpl> get copyWith =>
+      throw _privateConstructorUsedError;
 }
